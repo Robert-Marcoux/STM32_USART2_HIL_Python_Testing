@@ -42,7 +42,7 @@
 #define NVIC_BASE		0xE000E100UL
 #define NVIC_ISER		(*(volatile uint32_t *)(NVIC_BASE + 0x00))
 
-/* USART2_ISR receive and transfer stauts bit locations */
+/* USART2_ISR receive and transfer status bit locations */
 #define RXNE_BIT 5
 #define TXE_BIT  7
 #define BAUD_RATE 9600UL
@@ -54,7 +54,7 @@ void SysTick_Handler(void) {
     tick_count++;
 }
 
-/* Accumlates total clock cycles used to execute USART2_IRQHandler */
+/* Accumulates total clock cycles used to execute USART2_IRQHandler */
 volatile uint32_t busy_ticks = 0;
 
 void USART2_IRQHandler(void)
@@ -108,7 +108,7 @@ void USART2_IRQHandler(void)
         	{
         	  /* wait for TDR to empty and be ready to receive data */
         	}
-        	USART2_TDR = received_data;				   /* Write receieved_data into the TDR */
+        	USART2_TDR = received_data;				   /* Write received_data into the TDR */
         }
     }
     /* note end of interrupt time by reading CVR countdown value again */
@@ -137,7 +137,7 @@ int main(void)
 	GPIOA_AFRL = GPIOA_AFRL & ~(0xFF << 8);
 	GPIOA_AFRL = GPIOA_AFRL |  (0x11 << 8);
 
-	/* USART - bit clear and set TE and RE bits to enable the transmitter and receiver */
+	/* USART - bit clear and set TE, RE and RXNEIE bits to enable the transmitter, receiver and receive interrupt */
 	USART2_CR1 = USART2_CR1 & ~(0x2C << 0);
 	USART2_CR1 = USART2_CR1 |  (0x2C << 0);
 
